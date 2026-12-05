@@ -136,3 +136,20 @@ type MemberBase struct {
 	Title    string  `json:"title"`
 	Remark   string  `json:"remark"`
 }
+
+type MoheImageBase struct {
+	ID   int    `json:"id"`
+	Seq  int    `json:"seq"`
+	Name string `json:"name"`
+	Url  string `json:"url"`
+}
+
+type MoheBase struct {
+	ID      int             `json:"id"`
+	HeroID  int             `json:"heroId"`
+	Name    string          `json:"name"`
+	Img     string          `json:"img"`
+	HeroKey string          `json:"heroKey"`
+	Count   int             `json:"count"`
+	Images  []MoheImageBase `json:"images"`
+}

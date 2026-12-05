@@ -33,10 +33,10 @@ var autoJobs = []autoJob{
 	{name: "cardDiy", enabled: false, run: func() {
 		loadAndAdd[models.CardDiyBase]("data/cardDiy.json", "card_diy", "/cardDiy/addAll")
 	}},
-	{name: "frequency", enabled: true, run: func() {
+	{name: "frequency", enabled: false, run: func() {
 		loadAndAdd[models.FrequencyBase]("data/frequency.json", "frequency", "/frequency/cardsAddAll")
 	}},
-	{name: "card", enabled: false, run: func() {
+	{name: "card", enabled: true, run: func() {
 		loadAndAdd[models.CardBase]("data/card.json", "card", "/card/add")
 	}},
 	{name: "shenqi", enabled: false, run: func() {
@@ -48,7 +48,7 @@ var autoJobs = []autoJob{
 	{name: "shard", enabled: false, run: func() {
 		loadAndAdd[models.ShardBase]("data/shard.json", "shard", "/hero/shardAdd")
 	}},
-	{name: "skin", enabled: false, run: func() {
+	{name: "skin", enabled: true, run: func() {
 		loadAndAdd[models.SkinBase]("data/skin.json", "skin", "/skin/add")
 	}},
 	{name: "question", enabled: false, run: func() {
@@ -57,12 +57,24 @@ var autoJobs = []autoJob{
 	{name: "answer", enabled: false, run: func() {
 		loadAndAdd[models.AnswerBase]("data/answer.json", "answer", "/answer/addAll")
 	}},
-	{name: "shijiesai", enabled: true, run: func() {
+	{name: "shijiesai", enabled: false, run: func() {
 		loadAndAdd[models.ShijiesaiBase]("data/shijiesai.json", "shijiesai", "/shijiesai/addList")
 	}},
 	{name: "member", enabled: false, run: func() {
 		loadAndAdd[models.MemberBase]("data/member.json", "member", "/member/addAll")
 	}},
+	{name: "mohe_img", enabled: false, run: syncMoheImages},
+}
+
+// syncMoheImages 先清空 mohe_img，再把 mohe.json 的 images 交给 Go 写入，并按数组长度回写 mohe.count。
+func syncMoheImages() {
+	var data []models.MoheBase
+	if err := utils.LoadJSON("data/mohe.json", &data); err != nil {
+		log.Printf("读取失败 data/mohe.json: %v", err)
+		return
+	}
+	utils.AutoAddTableData("mohe_img", "/mohe/addAll", models.AddData[models.MoheBase]{Data: data})
+	log.Printf("同步完成: data/mohe.json -> mohe_img (%d 个英雄)", len(data))
 }
 
 // mysqlAuto 按启用任务异步同步数据
